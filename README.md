@@ -1,3 +1,5 @@
+# Note that most of the code is proprietary and cannot be made public.
+
 # FootPrint-Maker
 
 A React application built with PixiJS for designing PCB footprints with precision line drawing, editing capabilities, and geometric constraints.
@@ -13,16 +15,6 @@ npm run dev
 The application will open in your browser with an interactive grid where you can create precise PCB footprint designs.
 
 ## 📖 User Guide
-
-### Core Concepts
-
-- **Grid-based drawing**: All elements snap to a 20-unit grid for precision.
-- **Data Structure**: Designs are saved as a `Footprint` containing `Components` (rectangles) and `Connections` (polylines).
-- **Angle constraints**: Lines are constrained to 45-degree increments.
-- **Pivot points**: Blue dots that mark line vertices and connection points.
-- **Interactive feedback**: Visual previews, intersection snapping, and glow effects.
-- **Frontend**: React + PixiJS for high-performance graphics.
-- **History**: Command pattern for undo/redo functionality.
 
 ### Color Coding System
 
@@ -162,22 +154,12 @@ Create **Components** (functional parts represented as rectangles).
 ### 🎨 UI & Visual Feedback
 - **Toolbar Missing**: The interface is currently purely keyboard-driven. A visual toolbar for mode switching and actions is planned.
 - **Visual Artifacts**: Complex interactions (rapid switching/undoing) may cause temporary color inconsistencies.
-- **Axis Rendering**: Dots located exactly on the hidden X/Y axes occasionally display color inconsistencies compared to the rest of the grid.
 - **Selection Visibility**: The selection highlight (glow) works but could be visually more prominent.
 
 ### 📐 Logic & Constraints
 - **Grid Dependency**: Intersection calculation and line finalization are strictly bound to the 20-unit grid. Projected intersections that fall between grid points are not currently supported.
 - **Component Overlap**: There is currently no logic to prevent components (rectangles) from overlapping one another.
 - **Connection Points**: Components do not yet have defined "pins" or connection nodes.
-
-### 🛠 Bugs & State Management
-- **Mode Switching Cleanup**: Switching modes while an operation is active (e.g., halfway through drawing a line) may occasionally fail to reset visual indicators (like neighbor highlights) back to their default state.
-- **Deletion Indexing**: Deleting a specifically *pasted* line can sometimes cause the selection highlight to shift incorrectly to an adjacent array index.
-- **Manual Refresh**: Due to PixiJS rendering optimizations, some edge-case history operations might not update the canvas immediately, requiring the `R` key.
-
-### 🏗 Architecture & Integration
-- **Pipeline Integration**: The application currently generates random/dummy IDs locally. Integration with the main PCB pipeline (messaging mechanism, ID syncing) is required.
-- **Code Structure**: The codebase requires further modularization and class abstraction to handle increasing complexity.
 
 ### 🔮 Feature Roadmap
 - **Import Functionality**: Currently supports JSON export only. Loading/Importing JSON back into the editor is in development.
